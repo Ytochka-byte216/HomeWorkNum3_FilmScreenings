@@ -1,0 +1,29 @@
+﻿@page
+@model RazorPages_HomeWork3.Pages.IndexModel
+@using RazorPages_HomeWork3
+<h2>Список фильмов</h2>
+
+<ul>
+    @foreach (Film f in Model.Films)
+    {
+        <li>
+            <h3>@f.Title</h3>
+            <b>@f.Director<br /></b> 
+            <i>Стиль: @f.Style</i>
+            <p>Краткое описание: @f.BriefDescription</p>
+
+            <!-- Выводим сеансы -->
+            <h4>Сеансы:</h4>
+            <ul>
+                @foreach (var session in f.Sessions)
+                {
+                    <li>
+                        @session.StartTime.ToString("dd.MM.yyyy HH:mm") -
+                        Зал @session.HallNumber,
+                        Стоимость: @session.Price руб.
+                    </li>
+                }
+            </ul>
+        </li>
+    }
+</ul>
